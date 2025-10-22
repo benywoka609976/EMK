@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Devices - ElectroMart Kenya</title>
+    <meta name="description" content="Shop premium headphones, speakers, soundbars and audio accessories. Secure cash on delivery across Kenya.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- Same header as mobile-phones.html -->
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Audio Devices</h1>
+            <p>Immerse yourself in premium sound quality with our range of headphones, speakers, and audio systems.</p>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="brands-filter">
+        <div class="container">
+            <h3>Filter by Category</h3>
+            <div class="brands-grid">
+                <button class="brand-filter active" data-category="all">All Audio</button>
+                <button class="brand-filter" data-category="headphones">Headphones</button>
+                <button class="brand-filter" data-category="speakers">Speakers</button>
+                <button class="brand-filter" data-category="soundbars">Soundbars</button>
+                <button class="brand-filter" data-category="earphones">Earphones</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products">
+        <div class="container">
+            <div class="product-grid" id="audio-grid">
+                <!-- Audio devices will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Same footer as mobile-phones.html -->
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Audio devices specific products data
+        const audioData = [
+            {
+                id: "sony-wh-1000xm4",
+                name: "Sony WH-1000XM4 Headphones",
+                category: "audio-devices",
+                subcategory: "headphones",
+                brand: "sony",
+                description: "Industry-leading noise canceling headphones with exceptional sound quality and 30-hour battery life. Features Dual Noise Sensor technology and Quick Attention mode.",
+                image: "images/products/sony-headphones.jpg",
+                featured: true,
+                price: "22000",
+                wholesalePrice: "19500"
+            },
+            {
+                id: "jbl-flip-6",
+                name: "JBL Flip 6 Portable Speaker",
+                category: "audio-devices",
+                subcategory: "speakers",
+                brand: "jbl",
+                description: "Waterproof portable speaker with powerful JBL Pro Sound, 12 hours of playtime, and PartyBoost for stereo pairing. IP67 rated for dust and water resistance.",
+                image: "images/products/jbl-flip.jpg",
+                featured: false,
+                price: "8500",
+                wholesalePrice: "7500"
+            },
+            {
+                id: "samsung-hw-q800b",
+                name: "Samsung HW-Q800B Soundbar",
+                category: "audio-devices",
+                subcategory: "soundbars",
+                brand: "samsung",
+                description: "3.1.2ch Soundbar with Dolby Atmos, DTS:X, and Q-Symphony. Features built-in Alexa and wireless subwoofer for immersive home theater experience.",
+                image: "images/products/samsung-soundbar.jpg",
+                featured: false,
+                price: "45000",
+                wholesalePrice: "41000"
+            },
+            {
+                id: "airpods-pro-2",
+                name: "Apple AirPods Pro (2nd Gen)",
+                category: "audio-devices",
+                subcategory: "earphones",
+                brand: "apple",
+                description: "Wireless earbuds with Active Noise Cancellation, Transparency mode, and Spatial Audio. Features MagSafe charging case and personalized spatial audio.",
+                image: "images/products/airpods-pro.jpg",
+                featured: false,
+                price: "28000",
+                wholesalePrice: "25500"
+            },
+            {
+                id: "bose-quietcomfort",
+                name: "Bose QuietComfort Headphones",
+                category: "audio-devices",
+                subcategory: "headphones",
+                brand: "bose",
+                description: "Premium noise canceling headphones with comfortable fit and balanced audio performance. Features 24-hour battery life and quick charge capability.",
+                image: "images/products/bose-qc.jpg",
+                featured: false,
+                price: "25000",
+                wholesalePrice: "22500"
+            },
+            {
+                id: "sonos-beam",
+                name: "Sonos Beam Soundbar",
+                category: "audio-devices",
+                subcategory: "soundbars",
+                brand: "sonos",
+                description: "Compact smart soundbar with Dolby Atmos, voice control, and built-in Amazon Alexa and Google Assistant. Perfect for small to medium rooms.",
+                image: "images/products/sonos-beam.jpg",
+                featured: false,
+                price: "52000",
+                wholesalePrice: "48000"
+            },
+            {
+                id: "marshall-stockwell",
+                name: "Marshall Stockwell II Speaker",
+                category: "audio-devices",
+                subcategory: "speakers",
+                brand: "marshall",
+                description: "Portable Bluetooth speaker with iconic Marshall design, multi-directional sound, and 20+ hours of playtime. Features waterproof construction.",
+                image: "images/products/marshall-speaker.jpg",
+                featured: false,
+                price: "15000",
+                wholesalePrice: "13500"
+            },
+            {
+                id: "sennheiser-momentum",
+                name: "Sennheiser Momentum 4 Headphones",
+                category: "audio-devices",
+                subcategory: "headphones",
+                brand: "sennheiser",
+                description: "Wireless headphones with 60-hour battery life, adaptive noise cancellation, and premium sound quality. Features luxurious design and comfortable fit.",
+                image: "images/products/sennheiser-momentum.jpg",
+                featured: false,
+                price: "24000",
+                wholesalePrice: "22000"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAudioDevices();
+            initAudioFilters();
+        });
+
+        function loadAudioDevices(filterCategory = 'all') {
+            const productGrid = document.getElementById('audio-grid');
+            productGrid.innerHTML = '';
+
+            const filteredAudio = filterCategory === 'all' 
+                ? audioData 
+                : audioData.filter(device => device.subcategory === filterCategory);
+
+            filteredAudio.forEach(product => {
+                const productCard = createProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            initProductInteractions();
+        }
+
+        function initAudioFilters() {
+            const categoryFilters = document.querySelectorAll('.brand-filter');
+            
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    categoryFilters.forEach(f => f.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    loadAudioDevices(category);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

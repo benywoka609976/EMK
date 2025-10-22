@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptops - ElectroMart Kenya</title>
+    <meta name="description" content="Shop premium laptops from Apple, Dell, HP, Lenovo, Asus and more. Secure cash on delivery across Kenya.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- Same header as mobile-phones.html -->
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Laptops & Computers</h1>
+            <p>Powerful laptops for work, gaming, and creativity from top brands with secure cash on delivery.</p>
+        </div>
+    </section>
+
+    <!-- Brands Filter -->
+    <section class="brands-filter">
+        <div class="container">
+            <h3>Filter by Brand</h3>
+            <div class="brands-grid">
+                <button class="brand-filter active" data-brand="all">All Brands</button>
+                <button class="brand-filter" data-brand="apple">Apple</button>
+                <button class="brand-filter" data-brand="dell">Dell</button>
+                <button class="brand-filter" data-brand="hp">HP</button>
+                <button class="brand-filter" data-brand="lenovo">Lenovo</button>
+                <button class="brand-filter" data-brand="asus">Asus</button>
+                <button class="brand-filter" data-brand="acer">Acer</button>
+                <button class="brand-filter" data-brand="msi">MSI</button>
+                <button class="brand-filter" data-brand="microsoft">Microsoft</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products">
+        <div class="container">
+            <div class="product-grid" id="laptops-grid">
+                <!-- Laptops will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Same footer as mobile-phones.html -->
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Laptops specific products data
+        const laptopsData = [
+            {
+                id: "macbook-air-m2",
+                name: "Apple MacBook Air M2",
+                category: "laptops",
+                brand: "apple",
+                description: "Ultra-thin and lightweight laptop with M2 chip for exceptional performance and battery life. Features 13.6-inch Liquid Retina display, 18-hour battery, and fanless design.",
+                image: "images/products/macbook-air.jpg",
+                featured: true,
+                price: "145000",
+                wholesalePrice: "132000"
+            },
+            {
+                id: "macbook-pro-16",
+                name: "Apple MacBook Pro 16\"",
+                category: "laptops",
+                brand: "apple",
+                description: "Professional laptop with M2 Pro/Max chip, 16-inch Liquid Retina XDR display, and up to 22-hour battery life. Perfect for creators and developers.",
+                image: "images/products/macbook-pro-16.jpg",
+                featured: false,
+                price: "285000",
+                wholesalePrice: "260000"
+            },
+            {
+                id: "dell-xps-13",
+                name: "Dell XPS 13",
+                category: "laptops",
+                brand: "dell",
+                description: "Premium ultrabook with InfinityEdge display, Intel Core i7 processor, and sleek aluminum design. Features 16GB RAM and 512GB SSD.",
+                image: "images/products/dell-xps-13.jpg",
+                featured: false,
+                price: "125000",
+                wholesalePrice: "115000"
+            },
+            {
+                id: "hp-spectre-x360",
+                name: "HP Spectre x360",
+                category: "laptops",
+                brand: "hp",
+                description: "2-in-1 convertible laptop with OLED display, Intel Evo platform, and premium gem-cut design. Features 360-degree hinge and pen support.",
+                image: "images/products/hp-spectre.jpg",
+                featured: false,
+                price: "135000",
+                wholesalePrice: "122000"
+            },
+            {
+                id: "lenovo-thinkpad-x1",
+                name: "Lenovo ThinkPad X1 Carbon",
+                category: "laptops",
+                brand: "lenovo",
+                description: "Business laptop with military-grade durability, Intel vPro processor, and legendary ThinkPad keyboard. Features 14-inch display and 4G/LTE connectivity.",
+                image: "images/products/lenovo-thinkpad.jpg",
+                featured: false,
+                price: "155000",
+                wholesalePrice: "142000"
+            },
+            {
+                id: "asus-rog-zephyrus",
+                name: "ASUS ROG Zephyrus G14",
+                category: "laptops",
+                brand: "asus",
+                description: "Gaming laptop with AMD Ryzen 9 processor, NVIDIA RTX 4060 GPU, and 14-inch QHD 165Hz display. Features AniMe Matrix LED display on lid.",
+                image: "images/products/asus-rog.jpg",
+                featured: false,
+                price: "185000",
+                wholesalePrice: "170000"
+            },
+            {
+                id: "acer-swift-3",
+                name: "Acer Swift 3",
+                category: "laptops",
+                brand: "acer",
+                description: "Affordable ultrabook with AMD Ryzen 7 processor, 14-inch Full HD IPS display, and all-metal chassis. Great balance of performance and portability.",
+                image: "images/products/acer-swift.jpg",
+                featured: false,
+                price: "75000",
+                wholesalePrice: "68000"
+            },
+            {
+                id: "msi-katana-15",
+                name: "MSI Katana 15",
+                category: "laptops",
+                brand: "msi",
+                description: "Gaming laptop with Intel Core i7, NVIDIA GeForce RTX 4060, and 144Hz display. Features Cooler Boost 5 thermal system for optimal gaming performance.",
+                image: "images/products/msi-katana.jpg",
+                featured: false,
+                price: "165000",
+                wholesalePrice: "150000"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLaptops();
+            initBrandFilters();
+        });
+
+        function loadLaptops(filterBrand = 'all') {
+            const productGrid = document.getElementById('laptops-grid');
+            productGrid.innerHTML = '';
+
+            const filteredLaptops = filterBrand === 'all' 
+                ? laptopsData 
+                : laptopsData.filter(laptop => laptop.brand === filterBrand);
+
+            filteredLaptops.forEach(product => {
+                const productCard = createProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            initProductInteractions();
+        }
+
+        function initBrandFilters() {
+            const brandFilters = document.querySelectorAll('.brand-filter');
+            
+            brandFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    brandFilters.forEach(f => f.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const brand = this.getAttribute('data-brand');
+                    loadLaptops(brand);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Televisions - ElectroMart Kenya</title>
+    <meta name="description" content="Shop premium televisions from top brands like Samsung, LG, Sony and more. Secure cash on delivery across Kenya.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header (Same as index.html) -->
+    <header>
+        <!-- Copy header from index.html -->
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Televisions</h1>
+            <p>Discover the latest smart TVs with stunning picture quality and advanced features</p>
+        </div>
+    </section>
+
+    <!-- Products Filter -->
+    <section class="products-filter">
+        <div class="container">
+            <div class="filter-options">
+                <div class="filter-group">
+                    <label for="brand-filter">Brand:</label>
+                    <select id="brand-filter">
+                        <option value="all">All Brands</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="lg">LG</option>
+                        <option value="sony">Sony</option>
+                        <option value="tcl">TCL</option>
+                        <option value="hisense">Hisense</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="size-filter">Size:</label>
+                    <select id="size-filter">
+                        <option value="all">All Sizes</option>
+                        <option value="32">32" and below</option>
+                        <option value="40">40" - 49"</option>
+                        <option value="50">50" - 59"</option>
+                        <option value="60">60" and above</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price-filter">Price Range:</label>
+                    <select id="price-filter">
+                        <option value="all">All Prices</option>
+                        <option value="0-30000">Under KSh 30,000</option>
+                        <option value="30000-60000">KSh 30,000 - 60,000</option>
+                        <option value="60000-100000">KSh 60,000 - 100,000</option>
+                        <option value="100000+">Over KSh 100,000</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products">
+        <div class="container">
+            <div class="product-grid">
+                <!-- Television products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer>
+        <!-- Copy footer from index.html -->
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Load television products
+        document.addEventListener('DOMContentLoaded', function() {
+            const televisionProducts = window.productsData.filter(product => product.category === 'televisions');
+            const productGrid = document.querySelector('.product-grid');
+            
+            televisionProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+            
+            // Initialize product interactions
+            initProductInteractions();
+        });
+    </script>
+</body>
+</html>

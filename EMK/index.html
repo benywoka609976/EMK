@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroMart Kenya - Premium Electronics Cash on Delivery</title>
+    <meta name="description" content="ElectroMart Kenya - Your one-stop shop for all electronics. Mobile phones, TVs, laptops, audio devices and more. Secure cash on delivery across Kenya.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Music Player -->
+    <div class="music-player">
+        <div class="music-controls">
+            <button id="prev-btn"><i class="fas fa-backward"></i></button>
+            <button id="play-pause-btn"><i class="fas fa-play"></i></button>
+            <button id="next-btn"><i class="fas fa-forward"></i></button>
+            <span id="current-song">Now Playing: Song 1</span>
+            <div class="volume-control">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" id="volume-slider" min="0" max="100" value="50">
+            </div>
+        </div>
+        <audio id="audio-player" preload="auto">
+            <!-- Audio sources will be added dynamically -->
+        </audio>
+    </div>
+
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn" data-theme="default">Default</button>
+        <button class="theme-btn" data-theme="dark">Dark</button>
+        <button class="theme-btn" data-theme="blue">Blue</button>
+        <button class="theme-btn" data-theme="green">Green</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <a href="index.html">
+                        <div class="logo-placeholder">EM</div>
+                        <h1>ElectroMart Kenya</h1>
+                    </a>
+                </div>
+                <div class="header-actions">
+                    <a href="tel:0714227080" class="call-btn">
+                        <i class="fas fa-phone"></i> Call Us
+                    </a>
+                    <a href="https://wa.me/254714227080" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+                <button class="menu-toggle">☰</button>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="mobile-phones.html">Mobile Phones</a>
+                            <a href="televisions.html">Televisions</a>
+                            <a href="laptops.html">Laptops</a>
+                            <a href="audio-devices.html">Audio Devices</a>
+                            <a href="cameras.html">Cameras</a>
+                            <a href="gaming.html">Gaming</a>
+                            <a href="appliances.html">Home Appliances</a>
+                            <a href="accessories.html">Accessories</a>
+                        </div>
+                    </li>
+                    <li><a href="wishlist.html">Wishlist (<span class="wishlist-count">0</span>)</a></li>
+                    <li><a href="cart.html">Cart (<span class="cart-count">0</span>)</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Video Banner -->
+    <section class="video-banner">
+        <div class="container">
+            <!-- Replace the source with your actual video file -->
+            <video autoplay muted loop id="banner-video">
+                <source src="videos/banner-video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="banner-content">
+                <h2>Next Generation Electronics</h2>
+                <p>Discover the latest tech gadgets with secure cash on delivery across Kenya</p>
+                <a href="#categories" class="cta-button">Explore Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cash on Delivery Banner -->
+    <section class="cod-banner">
+        <div class="container">
+            <h3><i class="fas fa-shield-alt"></i> Secure Cash on Delivery</h3>
+            <p>Pay only when your order arrives. No upfront payments, no risk! Free delivery within Kisumu.</p>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Shop By Category</h2>
+            <div class="category-grid">
+                <a href="mobile-phones.html" class="category-card">
+                    <img src="images/categories/mobile-phones.jpg" alt="Mobile Phones">
+                    <h3>Mobile Phones</h3>
+                </a>
+                <a href="televisions.html" class="category-card">
+                    <img src="images/categories/televisions.jpg" alt="Televisions">
+                    <h3>Televisions</h3>
+                </a>
+                <a href="laptops.html" class="category-card">
+                    <img src="images/categories/laptops.jpg" alt="Laptops">
+                    <h3>Laptops</h3>
+                </a>
+                <a href="audio-devices.html" class="category-card">
+                    <img src="images/categories/audio.jpg" alt="Audio Devices">
+                    <h3>Audio Devices</h3>
+                </a>
+                <a href="cameras.html" class="category-card">
+                    <img src="images/categories/cameras.jpg" alt="Cameras">
+                    <h3>Cameras</h3>
+                </a>
+                <a href="gaming.html" class="category-card">
+                    <img src="images/categories/gaming.jpg" alt="Gaming">
+                    <h3>Gaming</h3>
+                </a>
+                <a href="appliances.html" class="category-card">
+                    <img src="images/categories/appliances.jpg" alt="Home Appliances">
+                    <h3>Home Appliances</h3>
+                </a>
+                <a href="accessories.html" class="category-card">
+                    <img src="images/categories/accessories.jpg" alt="Accessories">
+                    <h3>Accessories</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid">
+                <!-- Featured products will be loaded dynamically -->
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="products.html" class="cta-button">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose ElectroMart Kenya?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Free Delivery in Kisumu</h3>
+                    <p>Enjoy free delivery on all orders within Kisumu. Affordable rates for other locations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure COD</h3>
+                    <p>Our unique cash on delivery system ensures you pay only when satisfied with your order.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>Not satisfied? We offer easy returns within 7 days of purchase.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Our customer support team is always ready to assist you with any queries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands">
+        <div class="container">
+            <h2 class="section-title">Top Brands</h2>
+            <div class="brands-grid">
+                <div class="brand-logo"><img src="images/brands/samsung.png" alt="Samsung"></div>
+                <div class="brand-logo"><img src="images/brands/apple.png" alt="Apple"></div>
+                <div class="brand-logo"><img src="images/brands/sony.png" alt="Sony"></div>
+                <div class="brand-logo"><img src="images/brands/lg.png" alt="LG"></div>
+                <div class="brand-logo"><img src="images/brands/huawei.png" alt="Huawei"></div>
+                <div class="brand-logo"><img src="images/brands/tecno.png" alt="Tecno"></div>
+                <div class="brand-logo"><img src="images/brands/infinix.png" alt="Infinix"></div>
+                <div class="brand-logo"><img src="images/brands/nokia.png" alt="Nokia"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ElectroMart Kenya</h3>
+                    <p>Your one-stop destination for all electronics needs. Quality products, affordable prices, and secure cash on delivery.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">All Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="ceo.html">CEO Profile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="shipping.html">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> <a href="tel:0714227080">0714 227 080</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/254714227080">WhatsApp</a></li>
+                        <li><i class="fas fa-envelope"></i> info@electromart.co.ke</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi & Kisumu, Kenya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ElectroMart Kenya. All rights reserved. | Secure Cash on Delivery Across Kenya</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Appliances - ElectroMart Kenya</title>
+    <meta name="description" content="Shop refrigerators, microwaves, washing machines and home appliances. Secure cash on delivery across Kenya.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- Same header as mobile-phones.html -->
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Home Appliances</h1>
+            <p>Modern appliances to make your home smarter and more efficient</p>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="brands-filter">
+        <div class="container">
+            <h3>Filter by Category</h3>
+            <div class="brands-grid">
+                <button class="brand-filter active" data-category="all">All Appliances</button>
+                <button class="brand-filter" data-category="refrigerators">Refrigerators</button>
+                <button class="brand-filter" data-category="washing">Washing Machines</button>
+                <button class="brand-filter" data-category="cooking">Cooking</button>
+                <button class="brand-filter" data-category="cleaning">Cleaning</button>
+                <button class="brand-filter" data-category="air-conditioning">Air Conditioning</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Notice -->
+    <section class="delivery-notice">
+        <div class="container">
+            <div class="notice-content">
+                <i class="fas fa-truck-loading"></i>
+                <div>
+                    <h3>Large Appliance Delivery</h3>
+                    <p>Free installation and delivery within Nairobi & Kisumu for appliances above KSh 20,000. Our team will deliver, install, and demonstrate your new appliance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products">
+        <div class="container">
+            <div class="product-grid" id="appliances-grid">
+                <!-- Appliances will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Features -->
+    <section class="appliance-services">
+        <div class="container">
+            <h2 class="section-title">Our Appliance Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Free Installation</h3>
+                    <p>Professional installation included with all major appliances</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Extended Warranty</h3>
+                    <p>Optional extended warranty plans available for all appliances</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Free Delivery</h3>
+                    <p>Free delivery and setup within Nairobi & Kisumu</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Technical support and maintenance services available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Same footer as mobile-phones.html -->
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Appliances specific products data
+        const appliancesData = [
+            {
+                id: "samsung-french-door",
+                name: "Samsung French Door Refrigerator",
+                category: "appliances",
+                subcategory: "refrigerators",
+                brand: "samsung",
+                description: "25 cu.ft. French door refrigerator with Family Hub, dual cooling, and convertible flex zone. Features Wi-Fi connectivity and voice control.",
+                image: "images/products/samsung-fridge.jpg",
+                featured: true,
+                sizes: [
+                    { size: "22 cu.ft", price: "85000" },
+                    { size: "25 cu.ft", price: "95000" },
+                    { size: "28 cu.ft", price: "115000" }
+                ],
+                wholesalePrice: "82000"
+            },
+            {
+                id: "lg-front-load-washer",
+                name: "LG Front Load Washer",
+                category: "appliances",
+                subcategory: "washing",
+                brand: "lg",
+                description: "4.5 cu.ft. front load washing machine with TurboWash technology, steam function, and Wi-Fi connectivity. Energy efficient and quiet operation.",
+                image: "images/products/lg-washer.jpg",
+                featured: false,
+                price: "55000",
+                wholesalePrice: "49500"
+            },
+            {
+                id: "whirlpool-microwave",
+                name: "Whirlpool Microwave Oven",
+                category: "appliances",
+                subcategory: "cooking",
+                brand: "whirlpool",
+                description: "1.7 cu.ft. stainless steel microwave with sensor cooking, 10 power levels, and easy-clean interior. Perfect for modern kitchens.",
+                image: "images/products/whirlpool-microwave.jpg",
+                featured: false,
+                price: "12000",
+                wholesalePrice: "10800"
+            },
+            {
+                id: "dyson-v11",
+                name: "Dyson V11 Cordless Vacuum",
+                category: "appliances",
+                subcategory: "cleaning",
+                brand: "dyson",
+                description: "Cordless stick vacuum with intelligent suction, 60-minute runtime, and LCD screen. Converts to handheld for above-floor cleaning.",
+                image: "images/products/dyson-v11.jpg",
+                featured: false,
+                price: "28000",
+                wholesalePrice: "25200"
+            },
+            {
+                id: "samsung-ac",
+                name: "Samsung Wind-Free AC",
+                category: "appliances",
+                subcategory: "air-conditioning",
+                brand: "samsung",
+                description: "24,000 BTU split air conditioner with Wind-Free cooling, digital inverter, and Wi-Fi control. Energy efficient and ultra-quiet operation.",
+                image: "images/products/samsung-ac.jpg",
+                featured: false,
+                sizes: [
+                    { size: "18,000 BTU", price: "45000" },
+                    { size: "24,000 BTU", price: "58000" },
+                    { size: "30,000 BTU", price: "72000" }
+                ],
+                wholesalePrice: "52000"
+            },
+            {
+                id: "kitchenaid-mixer",
+                name: "KitchenAid Stand Mixer",
+                category: "appliances",
+                subcategory: "cooking",
+                brand: "kitchenaid",
+                description: "4.5-quart stand mixer with 10-speed control, tilt-head design, and multiple attachments. Perfect for baking enthusiasts.",
+                image: "images/products/kitchenaid-mixer.jpg",
+                featured: false,
+                price: "32000",
+                wholesalePrice: "28800"
+            },
+            {
+                id: "bosch-dishwasher",
+                name: "Bosch Dishwasher",
+                category: "appliances",
+                subcategory: "cleaning",
+                brand: "bosch",
+                description: "24-inch built-in dishwasher with SilencePlus technology, crystal dry, and third rack. Ultra-quiet at 42 dBA.",
+                image: "images/products/bosch-dishwasher.jpg",
+                featured: false,
+                price: "48000",
+                wholesalePrice: "43200"
+            },
+            {
+                id: "midea-freezer",
+                name: "Midea Chest Freezer",
+                category: "appliances",
+                subcategory: "refrigerators",
+                brand: "midea",
+                description: "5.0 cu.ft. chest freezer with adjustable temperature control, counter balance lid, and manual defrost. Energy efficient design.",
+                image: "images/products/midea-freezer.jpg",
+                featured: false,
+                sizes: [
+                    { size: "3.5 cu.ft", price: "18000" },
+                    { size: "5.0 cu.ft", price: "22000" },
+                    { size: "7.0 cu.ft", price: "28000" }
+                ],
+                wholesalePrice: "19500"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAppliances();
+            initApplianceFilters();
+        });
+
+        function loadAppliances(filterCategory = 'all') {
+            const productGrid = document.getElementById('appliances-grid');
+            productGrid.innerHTML = '';
+
+            const filteredAppliances = filterCategory === 'all' 
+                ? appliancesData 
+                : appliancesData.filter(appliance => appliance.subcategory === filterCategory);
+
+            filteredAppliances.forEach(product => {
+                const productCard = createProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            initProductInteractions();
+        }
+
+        function initApplianceFilters() {
+            const categoryFilters = document.querySelectorAll('.brand-filter');
+            
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    categoryFilters.forEach(f => f.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    loadAppliances(category);
+                });
+            });
+        }
+    </script>
+
+    <style>
+        .delivery-notice {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 25px 0;
+            margin-bottom: 30px;
+        }
+
+        .notice-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .notice-content i {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .notice-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .notice-content p {
+            margin: 0;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .appliance-services {
+            background: var(--light);
+            padding: 60px 0;
+            margin-top: 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .service-card p {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .notice-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

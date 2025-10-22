@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming - ElectroMart Kenya</title>
+    <meta name="description" content="Shop gaming consoles, games, accessories and gaming PCs. Secure cash on delivery across Kenya.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- Same header as mobile-phones.html -->
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Gaming & Entertainment</h1>
+            <p>Level up your gaming experience with consoles, games, and accessories</p>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="brands-filter">
+        <div class="container">
+            <h3>Filter by Category</h3>
+            <div class="brands-grid">
+                <button class="brand-filter active" data-category="all">All Gaming</button>
+                <button class="brand-filter" data-category="consoles">Consoles</button>
+                <button class="brand-filter" data-category="games">Games</button>
+                <button class="brand-filter" data-category="accessories">Accessories</button>
+                <button class="brand-filter" data-category="pc-gaming">PC Gaming</button>
+                <button class="brand-filter" data-category="vr">VR Gaming</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products">
+        <div class="container">
+            <div class="product-grid" id="gaming-grid">
+                <!-- Gaming products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gaming Features -->
+    <section class="gaming-features">
+        <div class="container">
+            <h2 class="section-title">Why Gamers Choose ElectroMart</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gaming Expertise</h3>
+                    <p>Our team includes passionate gamers who understand your needs and can recommend the perfect setup.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Genuine Products</h3>
+                    <p>All our gaming products are 100% genuine with official warranties from manufacturers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your gaming gear quickly with our reliable delivery service across Kenya.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Gaming Support</h3>
+                    <p>Technical support specifically for gaming products and setup assistance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Same footer as mobile-phones.html -->
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Gaming specific products data
+        const gamingData = [
+            {
+                id: "ps5-disc",
+                name: "Sony PlayStation 5 Disc Edition",
+                category: "gaming",
+                subcategory: "consoles",
+                brand: "sony",
+                description: "Next-gen gaming console with 4K/120fps support, ray tracing, and ultra-high speed SSD. Includes DualSense wireless controller with haptic feedback.",
+                image: "images/products/ps5-disc.jpg",
+                featured: true,
+                price: "65000",
+                wholesalePrice: "58000"
+            },
+            {
+                id: "xbox-series-x",
+                name: "Xbox Series X",
+                category: "gaming",
+                subcategory: "consoles",
+                brand: "microsoft",
+                description: "Most powerful Xbox ever with 12 teraflops of processing power, 4K gaming at 120fps, and 1TB custom SSD. Includes Xbox Wireless Controller.",
+                image: "images/products/xbox-series-x.jpg",
+                featured: false,
+                price: "62000",
+                wholesalePrice: "56000"
+            },
+            {
+                id: "nintendo-switch-oled",
+                name: "Nintendo Switch OLED",
+                category: "gaming",
+                subcategory: "consoles",
+                brand: "nintendo",
+                description: "Handheld gaming console with 7-inch OLED screen, enhanced audio, and 64GB internal storage. Perfect for gaming on the go.",
+                image: "images/products/switch-oled.jpg",
+                featured: false,
+                price: "38000",
+                wholesalePrice: "34000"
+            },
+            {
+                id: "spiderman-2-ps5",
+                name: "Marvel's Spider-Man 2 (PS5)",
+                category: "gaming",
+                subcategory: "games",
+                brand: "sony",
+                description: "PS5 exclusive action-adventure game featuring both Peter Parker and Miles Morales as Spider-Men fighting new threats in New York.",
+                image: "images/products/spiderman-2.jpg",
+                featured: false,
+                price: "6500",
+                wholesalePrice: "5800"
+            },
+            {
+                id: "gaming-headset",
+                name: "SteelSeries Arctis 7P+",
+                category: "gaming",
+                subcategory: "accessories",
+                brand: "steelseries",
+                description: "Wireless gaming headset optimized for PS5 with 30-hour battery life, ClearCast microphone, and premium audio drivers.",
+                image: "images/products/arctis-headset.jpg",
+                featured: false,
+                price: "12000",
+                wholesalePrice: "10800"
+            },
+            {
+                id: "gaming-chair",
+                name: "Razer Iskur Gaming Chair",
+                category: "gaming",
+                subcategory: "accessories",
+                brand: "razer",
+                description: "Ergonomic gaming chair with built-in lumbar support, 4D armrests, and premium PVC leather. Maximum comfort for long gaming sessions.",
+                image: "images/products/gaming-chair.jpg",
+                featured: false,
+                price: "25000",
+                wholesalePrice: "22500"
+            },
+            {
+                id: "gaming-monitor",
+                name: "ASUS ROG Swift 27\" 1440p",
+                category: "gaming",
+                subcategory: "pc-gaming",
+                brand: "asus",
+                description: "27-inch gaming monitor with 165Hz refresh rate, 1ms response time, and G-SYNC compatibility. Perfect for competitive gaming.",
+                image: "images/products/gaming-monitor.jpg",
+                featured: false,
+                price: "35000",
+                wholesalePrice: "31500"
+            },
+            {
+                id: "meta-quest-3",
+                name: "Meta Quest 3 VR Headset",
+                category: "gaming",
+                subcategory: "vr",
+                brand: "meta",
+                description: "Next-generation mixed reality headset with pancake lenses, Snapdragon XR2 Gen 2, and full-color passthrough. Wireless VR gaming.",
+                image: "images/products/quest-3.jpg",
+                featured: false,
+                price: "45000",
+                wholesalePrice: "40500"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGamingProducts();
+            initGamingFilters();
+        });
+
+        function loadGamingProducts(filterCategory = 'all') {
+            const productGrid = document.getElementById('gaming-grid');
+            productGrid.innerHTML = '';
+
+            const filteredGaming = filterCategory === 'all' 
+                ? gamingData 
+                : gamingData.filter(product => product.subcategory === filterCategory);
+
+            filteredGaming.forEach(product => {
+                const productCard = createProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            initProductInteractions();
+        }
+
+        function initGamingFilters() {
+            const categoryFilters = document.querySelectorAll('.brand-filter');
+            
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    categoryFilters.forEach(f => f.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    loadGamingProducts(category);
+                });
+            });
+        }
+    </script>
+
+    <style>
+        .gaming-features {
+            background: var(--light);
+            padding: 60px 0;
+            margin-top: 40px;
+        }
+
+        .gaming-features .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .gaming-features .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .gaming-features .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .gaming-features .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .gaming-features .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .gaming-features .feature-card p {
+            color: var(--text);
+            line-height: 1.6;
+        }
+    </style>
+</body>
+</html>

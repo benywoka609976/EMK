@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cameras - ElectroMart Kenya</title>
+    <meta name="description" content="Shop DSLR, mirrorless, and point-and-shoot cameras from top brands. Secure cash on delivery across Kenya.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- Same header as mobile-phones.html -->
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Cameras & Photography</h1>
+            <p>Capture life's moments with professional cameras and photography equipment</p>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="brands-filter">
+        <div class="container">
+            <h3>Filter by Category</h3>
+            <div class="brands-grid">
+                <button class="brand-filter active" data-category="all">All Cameras</button>
+                <button class="brand-filter" data-category="dslr">DSLR Cameras</button>
+                <button class="brand-filter" data-category="mirrorless">Mirrorless</button>
+                <button class="brand-filter" data-category="point-shoot">Point & Shoot</button>
+                <button class="brand-filter" data-category="lenses">Lenses</button>
+                <button class="brand-filter" data-category="accessories">Accessories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products">
+        <div class="container">
+            <div class="product-grid" id="cameras-grid">
+                <!-- Cameras will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Same footer as mobile-phones.html -->
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Cameras specific products data
+        const camerasData = [
+            {
+                id: "canon-eos-r6",
+                name: "Canon EOS R6 Mark II",
+                category: "cameras",
+                subcategory: "mirrorless",
+                brand: "canon",
+                description: "Professional full-frame mirrorless camera with 24.2MP sensor, 4K 60p video, and advanced autofocus. Perfect for both photography and videography.",
+                image: "images/products/canon-eos-r6.jpg",
+                featured: true,
+                price: "185000",
+                wholesalePrice: "170000"
+            },
+            {
+                id: "nikon-d850",
+                name: "Nikon D850 DSLR",
+                category: "cameras",
+                subcategory: "dslr",
+                brand: "nikon",
+                description: "Professional DSLR with 45.7MP full-frame sensor, 4K UHD video, and 7fps continuous shooting. Ideal for studio and landscape photography.",
+                image: "images/products/nikon-d850.jpg",
+                featured: false,
+                price: "220000",
+                wholesalePrice: "205000"
+            },
+            {
+                id: "sony-a7iv",
+                name: "Sony A7 IV Mirrorless",
+                category: "cameras",
+                subcategory: "mirrorless",
+                brand: "sony",
+                description: "Advanced full-frame mirrorless with 33MP sensor, real-time eye AF, and 4K 60p video. Features improved ergonomics and connectivity.",
+                image: "images/products/sony-a7iv.jpg",
+                featured: false,
+                price: "195000",
+                wholesalePrice: "180000"
+            },
+            {
+                id: "canon-24-70-lens",
+                name: "Canon RF 24-70mm f/2.8L",
+                category: "cameras",
+                subcategory: "lenses",
+                brand: "canon",
+                description: "Professional standard zoom lens for Canon RF mount. Constant f/2.8 aperture, weather-sealed construction, and nano USM for fast focusing.",
+                image: "images/products/canon-24-70.jpg",
+                featured: false,
+                price: "125000",
+                wholesalePrice: "115000"
+            },
+            {
+                id: "sony-rx100-vii",
+                name: "Sony RX100 VII",
+                category: "cameras",
+                subcategory: "point-shoot",
+                brand: "sony",
+                description: "Premium compact camera with 20.1MP sensor, 24-200mm zoom, and real-time tracking. Pocket-sized powerhouse for travel photography.",
+                image: "images/products/sony-rx100.jpg",
+                featured: false,
+                price: "85000",
+                wholesalePrice: "78000"
+            },
+            {
+                id: "gopro-hero-12",
+                name: "GoPro HERO12 Black",
+                category: "cameras",
+                subcategory: "accessories",
+                brand: "gopro",
+                description: "Action camera with 5.3K video, HyperSmooth 6.0 stabilization, and waterproof design. Perfect for adventure and sports photography.",
+                image: "images/products/gopro-hero12.jpg",
+                featured: false,
+                price: "45000",
+                wholesalePrice: "41000"
+            },
+            {
+                id: "nikon-z6-ii",
+                name: "Nikon Z6 II Mirrorless",
+                category: "cameras",
+                subcategory: "mirrorless",
+                brand: "nikon",
+                description: "Versatile full-frame mirrorless with dual processors, 4K UHD video, and in-body image stabilization. Excellent all-round performance.",
+                image: "images/products/nikon-z6.jpg",
+                featured: false,
+                price: "145000",
+                wholesalePrice: "135000"
+            },
+            {
+                id: "dji-mavic-3",
+                name: "DJI Mavic 3 Pro Drone",
+                category: "cameras",
+                subcategory: "accessories",
+                brand: "dji",
+                description: "Professional drone with triple camera system, 5.1K video, and 46 minutes flight time. Advanced obstacle avoidance and tracking.",
+                image: "images/products/dji-mavic.jpg",
+                featured: false,
+                price: "285000",
+                wholesalePrice: "265000"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCameras();
+            initCameraFilters();
+        });
+
+        function loadCameras(filterCategory = 'all') {
+            const productGrid = document.getElementById('cameras-grid');
+            productGrid.innerHTML = '';
+
+            const filteredCameras = filterCategory === 'all' 
+                ? camerasData 
+                : camerasData.filter(camera => camera.subcategory === filterCategory);
+
+            filteredCameras.forEach(product => {
+                const productCard = createProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            initProductInteractions();
+        }
+
+        function initCameraFilters() {
+            const categoryFilters = document.querySelectorAll('.brand-filter');
+            
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    categoryFilters.forEach(f => f.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    loadCameras(category);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronics Accessories - ElectroMart Kenya</title>
+    <meta name="description" content="Shop cables, chargers, cases, and electronics accessories. Secure cash on delivery across Kenya.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- Same header as mobile-phones.html -->
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Electronics Accessories</h1>
+            <p>Complete your setup with premium cables, chargers, cases, and more</p>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="brands-filter">
+        <div class="container">
+            <h3>Filter by Category</h3>
+            <div class="brands-grid">
+                <button class="brand-filter active" data-category="all">All Accessories</button>
+                <button class="brand-filter" data-category="charging">Charging</button>
+                <button class="brand-filter" data-category="cables">Cables</button>
+                <button class="brand-filter" data-category="cases">Cases & Covers</button>
+                <button class="brand-filter" data-category="audio">Audio</button>
+                <button class="brand-filter" data-category="storage">Storage</button>
+                <button class="brand-filter" data-category="networking">Networking</button>
+                <button class="brand-filter" data-category="stands">Stands & Mounts</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Section -->
+    <section class="quick-access">
+        <div class="container">
+            <h3>Popular Accessory Types</h3>
+            <div class="accessory-categories">
+                <a href="#charging" class="accessory-category">
+                    <i class="fas fa-bolt"></i>
+                    <span>Chargers</span>
+                </a>
+                <a href="#cables" class="accessory-category">
+                    <i class="fas fa-plug"></i>
+                    <span>Cables</span>
+                </a>
+                <a href="#cases" class="accessory-category">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Phone Cases</span>
+                </a>
+                <a href="#audio" class="accessory-category">
+                    <i class="fas fa-headphones"></i>
+                    <span>Audio</span>
+                </a>
+                <a href="#storage" class="accessory-category">
+                    <i class="fas fa-hdd"></i>
+                    <span>Storage</span>
+                </a>
+                <a href="#networking" class="accessory-category">
+                    <i class="fas fa-wifi"></i>
+                    <span>Networking</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products">
+        <div class="container">
+            <div class="product-grid" id="accessories-grid">
+                <!-- Accessories will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Bundle Deals -->
+    <section class="bundle-deals">
+        <div class="container">
+            <h2 class="section-title">Accessory Bundles</h2>
+            <div class="bundles-grid">
+                <div class="bundle-card">
+                    <div class="bundle-image">
+                        <img src="images/bundles/phone-bundle.jpg" alt="Phone Accessory Bundle">
+                    </div>
+                    <div class="bundle-content">
+                        <h3>Complete Phone Bundle</h3>
+                        <p>Everything you need for your new phone:</p>
+                        <ul>
+                            <li>Premium Phone Case</li>
+                            <li>Fast Charger & Cable</li>
+                            <li>Screen Protector</li>
+                            <li>Car Mount</li>
+                        </ul>
+                        <div class="bundle-price">
+                            <span class="original-price">KSh 4,500</span>
+                            <span class="bundle-price">KSh 3,200</span>
+                        </div>
+                        <button class="cta-button">Add Bundle to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="bundle-card">
+                    <div class="bundle-image">
+                        <img src="images/bundles/laptop-bundle.jpg" alt="Laptop Accessory Bundle">
+                    </div>
+                    <div class="bundle-content">
+                        <h3>Laptop Workspace Bundle</h3>
+                        <p>Create the perfect workspace:</p>
+                        <ul>
+                            <li>Laptop Stand</li>
+                            <li>Wireless Mouse</li>
+                            <li>USB-C Hub</li>
+                            <li>Laptop Sleeve</li>
+                        </ul>
+                        <div class="bundle-price">
+                            <span class="original-price">KSh 6,800</span>
+                            <span class="bundle-price">KSh 5,100</span>
+                        </div>
+                        <button class="cta-button">Add Bundle to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Same footer as mobile-phones.html -->
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Accessories specific products data
+        const accessoriesData = [
+            {
+                id: "anker-powerport",
+                name: "Anker 20W PowerPort Fast Charger",
+                category: "accessories",
+                subcategory: "charging",
+                brand: "anker",
+                description: "Compact 20W USB-C charger with PowerIQ technology for fast charging. Compatible with iPhone, iPad, and Android devices.",
+                image: "images/products/anker-charger.jpg",
+                featured: true,
+                price: "1200",
+                wholesalePrice: "950"
+            },
+            {
+                id: "belkin-usb-c-cable",
+                name: "Belkin USB-C to USB-C Cable",
+                category: "accessories",
+                subcategory: "cables",
+                brand: "belkin",
+                description: "6-foot USB-C cable with 100W power delivery and 480Mbps data transfer. Nylon braided for durability.",
+                image: "images/products/belkin-cable.jpg",
+                featured: false,
+                price: "1500",
+                wholesalePrice: "1200"
+            },
+            {
+                id: "spigen-case",
+                name: "Spigen Tough Armor Case",
+                category: "accessories",
+                subcategory: "cases",
+                brand: "spigen",
+                description: "Dual-layer protective case with Air Cushion technology and kickstand. Compatible with wireless charging.",
+                image: "images/products/spigen-case.jpg",
+                featured: false,
+                sizes: [
+                    { size: "iPhone 14", price: "1800" },
+                    { size: "iPhone 15", price: "2000" },
+                    { size: "Samsung S23", price: "1900" }
+                ],
+                wholesalePrice: "1500"
+            },
+            {
+                id: "sandisk-ultra",
+                name: "SanDisk Ultra 128GB MicroSD",
+                category: "accessories",
+                subcategory: "storage",
+                brand: "sandisk",
+                description: "128GB MicroSDXC card with A1 rating for apps performance. Up to 120MB/s transfer speeds.",
+                image: "images/products/sandisk-microsd.jpg",
+                featured: false,
+                sizes: [
+                    { size: "64GB", price: "800" },
+                    { size: "128GB", price: "1500" },
+                    { size: "256GB", price: "2800" }
+                ],
+                wholesalePrice: "1250"
+            },
+            {
+                id: "logitech-mouse",
+                name: "Logitech MX Master 3S",
+                category: "accessories",
+                subcategory: "networking",
+                brand: "logitech",
+                description: "Wireless mouse with MagSpeed scrolling, 8K DPI sensor, and multi-device flow. Up to 70 days battery life.",
+                image: "images/products/logitech-mouse.jpg",
+                featured: false,
+                price: "8500",
+                wholesalePrice: "7650"
+            },
+            {
+                id: "ugreen-usb-hub",
+                name: "UGreen USB-C 7-in-1 Hub",
+                category: "accessories",
+                subcategory: "networking",
+                brand: "ugreen",
+                description: "7-in-1 USB-C hub with 4K HDMI, USB 3.0 ports, SD/TF card readers, and 100W PD charging.",
+                image: "images/products/ugreen-hub.jpg",
+                featured: false,
+                price: "3200",
+                wholesalePrice: "2800"
+            },
+            {
+                id: "jbl-earbuds",
+                name: "JBL Tune 230NC Earbuds",
+                category: "accessories",
+                subcategory: "audio",
+                brand: "jbl",
+                description: "True wireless earbuds with active noise cancellation, 40-hour battery, and JBL Pure Bass Sound.",
+                image: "images/products/jbl-earbuds.jpg",
+                featured: false,
+                price: "6500",
+                wholesalePrice: "5800"
+            },
+            {
+                id: "laptop-stand",
+                name: "Rain Design mStand Laptop Stand",
+                category: "accessories",
+                subcategory: "stands",
+                brand: "rain-design",
+                description: "Aluminum laptop stand with cable management and ergonomic design. Fits 13-16 inch laptops.",
+                image: "images/products/laptop-stand.jpg",
+                featured: false,
+                price: "4500",
+                wholesalePrice: "4000"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAccessories();
+            initAccessoryFilters();
+            setupQuickAccess();
+        });
+
+        function loadAccessories(filterCategory = 'all') {
+            const productGrid = document.getElementById('accessories-grid');
+            productGrid.innerHTML = '';
+
+            const filteredAccessories = filterCategory === 'all' 
+                ? accessoriesData 
+                : accessoriesData.filter(accessory => accessory.subcategory === filterCategory);
+
+            filteredAccessories.forEach(product => {
+                const productCard = createProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            initProductInteractions();
+        }
+
+        function initAccessoryFilters() {
+            const categoryFilters = document.querySelectorAll('.brand-filter');
+            
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    categoryFilters.forEach(f => f.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    loadAccessories(category);
+                });
+            });
+        }
+
+        function setupQuickAccess() {
+            const quickAccessLinks = document.querySelectorAll('.accessory-category');
+            
+            quickAccessLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetCategory = this.getAttribute('href').substring(1);
+                    
+                    // Update active filter
+                    document.querySelectorAll('.brand-filter').forEach(f => f.classList.remove('active'));
+                    document.querySelector(`.brand-filter[data-category="${targetCategory}"]`).classList.add('active');
+                    
+                    loadAccessories(targetCategory);
+                    
+                    // Scroll to products
+                    document.getElementById('accessories-grid').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+    </script>
+
+    <style>
+        .quick-access {
+            background: var(--light);
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .quick-access h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--secondary);
+        }
+
+        .accessory-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accessory-category {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 15px;
+            background: white;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .accessory-category:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .accessory-category i {
+            font-size: 1.8rem;
+        }
+
+        .accessory-category span {
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .bundle-deals {
+            background: linear-gradient(135deg, var(--light), #f8f9fa);
+            padding: 60px 0;
+            margin-top: 40px;
+        }
+
+        .bundles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .bundle-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bundle-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .bundle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bundle-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bundle-content h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+
+        .bundle-content p {
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .bundle-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .bundle-content li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .bundle-content li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .bundle-price {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text);
+            opacity: 0.6;
+        }
+
+        .bundle-price .bundle-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .bundle-card .cta-button {
+            margin-top: auto;
+            width: 100%;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .accessory-categories {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .bundles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bundle-card {
+                flex-direction: column;
+            }
+            
+            .bundle-image {
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .accessory-categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quick-access {
+                padding: 30px 0;
+            }
+        }
+    </style>
+</body>
+</html>
